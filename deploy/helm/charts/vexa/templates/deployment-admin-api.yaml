@@ -109,6 +109,8 @@ spec:
               value: {{ (.Values.calendar | default dict).internalFeedAllow | default "" | quote }}
             - name: VEXA_SIGNIN_ALLOW
               value: {{ .Values.adminApi.signinAllow | default "" | quote }}
+            - name: VEXA_BOT_NAME_TEMPLATE
+              value: {{ .Values.adminApi.botNameTemplate | default "" | quote }}
             - name: VEXA_ADMIN_EMAILS
               value: {{ include "vexa.adminEmails" . | quote }}
             # The ADMIN ACCOUNT — the one account that writes the company layer `_global`, and has

@@ -382,6 +382,7 @@ services:
       - VEXA_SIGNIN_ALLOW=${VEXA_SIGNIN_ALLOW:-}
       # PRD 0.13.4 S2: a workspace invite this deployment mailed admits its one address (0 closes it)
       - VEXA_SIGNIN_INVITES_ADMIT=${VEXA_SIGNIN_INVITES_ADMIT:-1}
+      - VEXA_BOT_NAME_TEMPLATE=${VEXA_BOT_NAME_TEMPLATE:-}
       # Internal calendar-feed hosts/networks (operator only; see .env.example).
       - VEXA_CALENDAR_FEED_ALLOW=${VEXA_CALENDAR_FEED_ALLOW:-}
       # The administrators, comma-separated exact addresses. They may always sign in, they are the

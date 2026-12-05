@@ -40,6 +40,7 @@ from ..schema.models import (APIToken, Meeting, MeetingSession, PersonPhoto, Pla
 from ..token_scope import VALID_SCOPES, generate_prefixed_token
 from .. import obs
 from .db import get_db
+from . import bot_name as bot_name_mod
 from . import events as events_mod
 from . import person_settings as person_settings_mod
 from . import notification_policy as notification_policy_mod
@@ -1008,7 +1009,7 @@ def create_app() -> FastAPI:
             name=calendar.name,
             ics_url=calendar.ics_url,
             auto_join=calendar.auto_join,
-            bot_name=calendar.bot_name or data.get("calendar_bot_name") or "Vexa",
+            bot_name=calendar.bot_name or data.get("calendar_bot_name") or bot_name_mod.default_bot_name(user.name, user.email),
         )
         connections.append(created)
         await _save_calendar_connections(user, db, connections)
@@ -1087,7 +1088,7 @@ def create_app() -> FastAPI:
                     current = new_connection(name="Calendar", ics_url=url,
                                              auto_join=calendar_update.auto_join
                                              if calendar_update.auto_join is not None else True,
-                                             bot_name=data.get("calendar_bot_name") or "Vexa")
+                                             bot_name=data.get("calendar_bot_name") or bot_name_mod.default_bot_name(user.name, user.email))
                     connections.append(current)
                 else:
                     current["ics_url"] = validate_ics_url(url)
@@ -1122,7 +1123,7 @@ def create_app() -> FastAPI:
             "ics_url_set": bool(masked and masked["ics_url_set"]),
             "ics_url_masked": masked["ics_url_masked"] if masked else None,
             "auto_join": masked["auto_join"] if masked else True,
-            "bot_name": data.get("calendar_bot_name") or "Vexa",
+            "bot_name": data.get("calendar_bot_name") or bot_name_mod.default_bot_name(user.name, user.email),
             "auto_join_block": list(data.get("auto_join_block") or []),
         }
 
@@ -1869,7 +1870,7 @@ def create_app() -> FastAPI:
             "max_concurrent": (admin_account.MAX_CONCURRENT_BOTS
                                if admin_account.is_admin_account(user.email, data)
                                else user.max_concurrent_bots),
-            "bot_name": data.get("calendar_bot_name") or "Vexa",
+            "bot_name": data.get("calendar_bot_name") or bot_name_mod.default_bot_name(user.name, user.email),
             # The owner's auto-join block list, enforced by meeting-api's sweep. Always stated, so
             # the sweep never has to tell "no list" from "an older identity".
             "auto_join_block": list(data.get("auto_join_block") or []),

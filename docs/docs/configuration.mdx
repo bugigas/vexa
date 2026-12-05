@@ -175,6 +175,12 @@ rename the bot, set it in `.env` (compose/Lite) or `meetingApi.defaultBotName` (
 meeting-api — the terminal needs no rebuild, because it omits `bot_name` when it sends a bot and
 lets the deployment decide. Blank the variable and meeting-api falls back to `VexaBot-{random}`.
 
+`VEXA_BOT_NAME_TEMPLATE` on admin-api (Helm: `adminApi.botNameTemplate`) names each person's bot after them: `{name}` stands for the
+person the bot joins for, so `{name} - notetaker` shows "Jana Novakova - notetaker" in the
+participant list. It applies to everyone who has not chosen a bot name of their own, and comes before
+`DEFAULT_BOT_NAME`, which names the bot only when identity cannot be asked. Characters Teams refuses
+are replaced by spaces.
+
 Two things still win over it. An explicit `bot_name` in a `POST /bots` request always takes
 precedence, which is also how a calendar connection applies its own per-calendar bot name. And a
 name baked into the terminal image at build time overrides the deployment: pass

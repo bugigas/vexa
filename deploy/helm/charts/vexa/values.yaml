@@ -602,6 +602,10 @@ adminApi:
   # sign in or claim the admin role while nobody has. The admin can add more in the terminal under
   # Settings → Sign-in; the effective list is both.
   signinAllow: ""
+  # The name a person's meeting bot joins under when they have chosen none (VEXA_BOT_NAME_TEMPLATE).
+  # {name} stands for the person the bot joins for: "{name} - notetaker" shows
+  # "Jana Novakova - notetaker". Empty = "Vexa" for everybody.
+  botNameTemplate: ""
   # The administrators (VEXA_ADMIN_EMAILS): comma-separated full addresses. They may always sign in
   # and are the admins; naming them closes the admin claim. Left empty, the first admin claims the
   # instance with the one-time code admin-api logs at boot (kubectl logs -l

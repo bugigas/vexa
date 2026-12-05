@@ -61,6 +61,8 @@ export VEXA_LLM_KILL_SWITCH="${VEXA_LLM_KILL_SWITCH:-}"
 # entries, comma-separated (admin-api reads it; see deploy/compose/.env.example). Empty = nobody new
 # once an admin exists. Pass it with `docker run -e VEXA_SIGNIN_ALLOW=@example.com …`.
 export VEXA_SIGNIN_ALLOW="${VEXA_SIGNIN_ALLOW:-}"
+# The name a person's bot joins under when they chose none; {name} is the person. Empty = "Vexa".
+export VEXA_BOT_NAME_TEMPLATE="${VEXA_BOT_NAME_TEMPLATE:-}"
 # The administrators, comma-separated full addresses (admin-api reads it; the terminal only asks).
 # Naming them closes the admin claim — set it whenever the terminal is reachable from outside.
 export VEXA_ADMIN_EMAILS="${VEXA_ADMIN_EMAILS:-}"

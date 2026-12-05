@@ -189,6 +189,13 @@
    "targets": ["compose", "helm", "lite"]
   },
   {
+   "key": "VEXA_BOT_NAME_TEMPLATE",
+   "class": "defaulted",
+   "default": "Vexa",
+   "description": "The name a person's meeting bot joins under when they have chosen none (no user-wide bot name, no calendar connection's own name, no bot_name on the request). `{name}` stands for the person the bot joins for, their display name or else the part of their address before the @: `{name} - notetaker` shows \"Jana Novakova - notetaker\". Without the placeholder it is one name for everybody. Characters Microsoft Teams refuses in a guest name are replaced by spaces, and the result is at most 100 characters (app/bot_name.py). Read on every GET /internal/users/{id}/bot-context and when a calendar connection is created without a name, so a change applies on restart.",
+   "targets": ["compose", "helm", "lite"]
+  },
+  {
    "key": "VEXA_SIGNIN_INVITES_ADMIT",
    "class": "defaulted",
    "default": "1",
