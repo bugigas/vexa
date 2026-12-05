@@ -1,3 +1,9 @@
+> [!NOTE]
+> **This is a fork of [Vexa-ai/vexa](https://github.com/Vexa-ai/vexa)**, kept for a self-hosted
+> deployment. It is not the official project: file bugs and feature requests that are not specific
+> to this fork [upstream](https://github.com/Vexa-ai/vexa/issues), and read the official docs at
+> [docs.vexa.ai](https://docs.vexa.ai). Fork-specific notes live in [`FORK.md`](FORK.md).
+
 <div align="center">
 
 <img src="assets/logodark.svg" alt="Vexa logo" width="72"/>
